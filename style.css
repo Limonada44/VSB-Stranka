@@ -1,0 +1,480 @@
+/* =========================================
+   0. RESET A PREMENNÉ
+========================================= */
+:root {
+    --color-primary-blue: #1a2631;
+    --color-secondary-blue: #34495e;
+    --color-metal-dark: #2c3e50;
+    --color-metal-light: #bdc3c7;
+    --color-rust: #c0392b;
+    --color-signal-yellow: #f1c40f;
+    --color-signal-red: #e74c3c;
+    --color-light-text: #ecf0f1;
+    
+    --font-tech: 'Rajdhani', sans-serif;
+    --font-mono: 'Roboto Mono', monospace;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: var(--font-tech);
+    color: var(--color-light-text);
+    overflow-x: hidden;
+    background-color: var(--color-primary-blue);
+    background-image: repeating-linear-gradient(45deg, #131b23 0, #131b23 2px, #1a2631 0, #1a2631 50%);
+    background-size: 20px 20px;
+    background-attachment: fixed;
+    
+    /* TOTO JE DÔLEŽITÉ PRE PÄTIČKU: */
+    min-height: 100vh; /* Minimálna výška je 100% okna */
+    display: flex;
+    flex-direction: column; /* Uloží prvky pod seba */
+    margin: 0; /* Odstráni predvolené okraje prehliadača */
+}
+
+/* =========================================
+   1. CINEMATIC INTRO (S NOVÝM TLAČIDLOM)
+========================================= */
+#cinematic-intro {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    z-index: 9999;
+    background: #000;
+    display: flex; justify-content: center; align-items: center;
+}
+
+/* Dvere (Z-Index 10) */
+.intro-door {
+    position: absolute; top: 0; width: 50%; height: 100%;
+    background: linear-gradient(to right, #1a1a1a, #0d0d0d);
+    z-index: 10;
+    border-right: 2px solid #333;
+    box-shadow: inset 0 0 80px rgba(0,0,0,1);
+    transition: transform 1.5s cubic-bezier(0.6, 0.05, 0.28, 0.91);
+}
+.left-door { left: 0; border-right: 2px solid #555; transform-origin: left; }
+.right-door { right: 0; border-left: 2px solid #555; transform-origin: right; }
+
+/* Scéna (Z-Index 20 - Nad dverami) */
+.arrival-scene {
+    position: absolute; width: 100%; height: 100%;
+    z-index: 20;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    pointer-events: none; 
+}
+
+.intro-title {
+    position: relative; z-index: 30; text-align: center;
+    opacity: 0; transform: scale(0.9); transition: all 1s ease;
+    pointer-events: auto;
+}
+
+.intro-title h1 {
+    font-size: 3.5rem; color: #fff; text-transform: uppercase; letter-spacing: 8px;
+    margin-bottom: 3rem; text-shadow: 0 0 30px rgba(255,255,255,0.8);
+    background: linear-gradient(to bottom, #fff, #999);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+
+/* NOVÝ DIZAJN TLAČIDLA */
+.board-btn {
+    position: relative;
+    padding: 18px 50px;
+    font-size: 1.3rem;
+    font-family: var(--font-mono);
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: #000;
+    background: var(--color-signal-yellow);
+    border: none;
+    cursor: pointer;
+    clip-path: polygon(15px 0, 100% 0, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0 100%, 0 15px);
+    transition: all 0.3s ease;
+    box-shadow: 0 0 20px rgba(241, 196, 15, 0.4);
+    overflow: hidden;
+}
+
+.board-btn::before {
+    content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.8), transparent);
+    transition: 0.5s;
+}
+
+.board-btn:hover {
+    background: #fff;
+    box-shadow: 0 0 50px rgba(241, 196, 15, 0.8), 0 0 10px rgba(255,255,255,1);
+    transform: scale(1.05);
+}
+
+.board-btn:hover::before { left: 100%; }
+
+/* Svetlá */
+.headlights {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    display: flex; gap: 300px; opacity: 0; pointer-events: none;
+}
+.light-beam {
+    width: 250px; height: 250px; 
+    background: radial-gradient(circle, #fff 10%, rgba(255,255,255,0) 70%);
+    border-radius: 50%; filter: blur(30px);
+}
+
+/* Animácie intra */
+#cinematic-intro.train-arrived .headlights { animation: lightsApproach 2.5s ease-out forwards; }
+#cinematic-intro.train-arrived .intro-title { opacity: 1; transform: scale(1); transition-delay: 2s; }
+#cinematic-intro.doors-open .left-door { transform: translateX(-100%); }
+#cinematic-intro.doors-open .right-door { transform: translateX(100%); }
+#cinematic-intro.doors-open .intro-title,
+#cinematic-intro.doors-open .headlights { opacity: 0; transition: 0.3s; }
+#cinematic-intro.finished { display: none; }
+
+@keyframes lightsApproach {
+    0% { transform: translate(-50%, -50%) scale(0.1); opacity: 0; }
+    20% { opacity: 0.8; }
+    100% { transform: translate(-50%, -50%) scale(1.5); opacity: 0; }
+}
+
+/* =========================================
+   2. HLAVIČKA A NAVIGÁCIA
+========================================= */
+.station-header {
+    background: linear-gradient(to bottom, #222, #333);
+    padding: 1rem 2rem;
+    border-bottom: 5px solid var(--color-metal-dark); border-top: 2px solid #555;
+    display: flex; justify-content: space-between; align-items: center; 
+    box-shadow: 0 10px 20px rgba(0,0,0,0.7); font-family: var(--font-mono);
+    position: relative; z-index: 100; flex-wrap: wrap; gap: 20px;
+}
+.logo-area h1 { font-size: 1.5rem; text-transform: uppercase; letter-spacing: 2px; color: var(--color-light-text); margin: 0; }
+.blink-text { animation: blink 1s infinite step-start; color: var(--color-signal-yellow); }
+
+.platform-nav ul { display: flex; gap: 15px; list-style: none; margin: 0; padding: 0; align-items: center; }
+.nav-ticket {
+    display: block; padding: 8px 16px; padding-left: 25px;
+    background-color: var(--color-metal-dark); color: var(--color-light-text);
+    text-decoration: none; font-family: var(--font-tech);
+    text-transform: uppercase; letter-spacing: 1px; font-weight: 600;
+    border: 1px solid #555; border-radius: 4px; position: relative; transition: all 0.3s ease;
+    clip-path: polygon(10px 0%, 100% 0%, 100% 100%, 10px 100%, 0% 50%);
+}
+.nav-ticket:hover { background-color: var(--color-rust); color: #fff; transform: translateY(-2px); border-color: var(--color-signal-red); }
+.nav-ticket.active-page { background-color: var(--color-signal-yellow); color: #000; border-color: #f39c12; pointer-events: none; }
+
+@media (max-width: 768px) {
+    .station-header { flex-direction: column; text-align: center; }
+    .platform-nav ul { flex-direction: column; width: 100%; }
+    .nav-ticket { width: 100%; text-align: center; clip-path: none; padding-left: 0; }
+}
+
+/* =========================================
+   3. ODCHODOVÁ TABUĽA (INDEX)
+========================================= */
+.content-wrapper { padding: 2rem; max-width: 1200px; margin: 0 auto; width: 100%; flex: 1; }
+
+.realistic-board {
+    background: #1a1a1a; border: 12px solid #555; border-radius: 2px;
+    padding: 15px 20px; margin-bottom: 3rem;
+    box-shadow: inset 0 0 30px rgba(0,0,0,1), 0 10px 20px rgba(0,0,0,0.5);
+    font-family: var(--font-mono); overflow-x: auto;
+}
+.board-main-title { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 2px solid #333; padding-bottom: 10px; }
+.board-main-title h2 { color: #eee; font-size: 1.5rem; margin: 0; }
+#board-clock { font-size: 1.8rem; font-weight: bold; padding: 5px 15px; background: #000; border: 2px solid #333; color: var(--color-signal-yellow); }
+
+.board-header, .board-row { display: grid; grid-template-columns: 80px 60px 80px 1.5fr 1fr 60px 70px; gap: 15px; align-items: center; min-width: 800px; }
+.board-header { color: #888; font-size: 0.7rem; text-transform: uppercase; margin-bottom: 10px; border-bottom: 1px solid #333; padding-bottom: 5px;}
+.board-row { padding: 12px 0; border-bottom: 1px solid #222; font-size: 1.1rem; font-weight: bold; text-transform: uppercase; text-decoration: none; color: inherit; transition: background 0.2s; }
+.board-row:hover { background: #252525; border-left: 3px solid var(--color-signal-yellow); padding-left: 10px; }
+
+.led-yellow { color: #f1c40f; text-shadow: 0 0 5px rgba(241, 196, 15, 0.5); }
+.led-green { color: #2ecc71; text-shadow: 0 0 5px rgba(46, 204, 113, 0.5); }
+.led-red { color: #e74c3c; text-shadow: 0 0 5px rgba(231, 76, 60, 0.5); }
+
+/* =========================================
+   4. ŠTÝLY PRE "O MNE" (Opravené)
+========================================= */
+.static-info-panel {
+    background: #e8e8e8; border-radius: 4px;
+    box-shadow: 0 0 0 4px #444, 0 15px 40px rgba(0,0,0,0.6);
+    overflow: hidden; max-width: 1000px; margin: 0 auto;
+}
+.panel-header {
+    background: #222; color: var(--color-signal-yellow); padding: 15px 25px;
+    display: flex; justify-content: space-between; align-items: center;
+    border-bottom: 3px solid var(--color-rust); font-family: var(--font-mono);
+}
+.led-indicator { width: 12px; height: 12px; background: #0f0; border-radius: 50%; box-shadow: 0 0 8px #0f0; animation: blink 1s infinite; margin-right: 10px; display: inline-block;}
+.panel-body { padding: 2rem; color: #1a2631; }
+
+.profile-grid { display: flex; gap: 2rem; align-items: flex-start; margin-bottom: 2rem; }
+.profile-photo-placeholder {
+    width: 180px; height: 220px; background: #111; border: 4px solid #333;
+    position: relative; overflow: hidden; flex-shrink: 0; box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+.scan-line {
+    position: absolute; top: 0; left: 0; width: 100%; height: 3px;
+    background: cyan; opacity: 0.5; box-shadow: 0 0 10px cyan; animation: scan 3s linear infinite;
+}
+@keyframes scan { 0% {top:0} 100% {top:100%} }
+
+.timeline-item {
+    position: relative; padding-left: 25px; margin-bottom: 25px; border-left: 3px solid #ccc;
+}
+.timeline-item::before {
+    content: ''; position: absolute; left: -8px; top: 6px; width: 13px; height: 13px;
+    background: var(--color-rust); border-radius: 50%; border: 2px solid #fff;
+}
+
+.skill-tag {
+    display: inline-block; background: #ddd; padding: 5px 12px; border-radius: 4px;
+    margin: 0 5px 5px 0; font-size: 0.9rem; color: #333; border: 1px solid #bbb; font-weight: bold;
+}
+.info-label { font-size: 0.75rem; color: #666; text-transform: uppercase; letter-spacing: 1px; display: block; margin-bottom: 3px; font-weight: bold;}
+
+.progress-track { width: 100%; height: 10px; background: #ccc; border-radius: 5px; overflow: hidden; margin-top: 5px; }
+.progress-fill { height: 100%; background: var(--color-secondary-blue); width: 0; animation: fillBar 1s ease-out forwards; }
+@keyframes fillBar { from {width:0;} }
+
+/* =========================================
+   5. ŠTÝLY PRE PROJEKTY (VOZEŇ A GALÉRIA)
+========================================= */
+.project-carriage-outer {
+    background-color: #c0392b; border: 4px solid #8e281f; border-radius: 10px;
+    position: relative; box-shadow: 0 20px 50px rgba(0,0,0,0.6); margin-top: 30px;
+}
+.carriage-roof { height: 40px; background: repeating-linear-gradient(90deg, #555 0, #555 20px, #444 20px, #444 22px); border-radius: 8px 8px 0 0; border-bottom: 4px solid #333; }
+.carriage-body { display: flex; justify-content: space-around; flex-wrap: wrap; padding: 40px 20px; gap: 30px; background: repeating-linear-gradient(to bottom, #c0392b 0, #c0392b 2px, #a93226 2px, #a93226 4px); }
+
+.project-window-frame {
+    width: 320px; background: #2c3e50; border: 8px solid #1a1a1a; border-radius: 6px;
+    padding: 10px; box-shadow: inset 0 0 20px #000, 0 10px 20px rgba(0,0,0,0.4);
+    transition: transform 0.3s;
+}
+.project-window-frame:hover { transform: translateY(-5px); }
+
+/* --- GALÉRIA V OKNE (AUTO-SCROLL) --- */
+.window-glass-project { 
+    width: 100%; height: 200px; 
+    background: #000; border: 2px solid #555; 
+    margin-bottom: 10px; position: relative;
+    
+    /* ZMENA: Skryté posúvanie a zákaz interakcie myšou */
+    display: flex;
+    overflow: hidden; /* Skryje scrollbar a zakáže posun */
+    pointer-events: none; /* Zakáže klikanie/ťahanie (aby to nerušilo auto-posun) */
+    
+    scroll-behavior: smooth; /* Plynulý pohyb */
+}
+
+/* Štýl pre obrázky v galérii */
+.project-img { 
+    flex: 0 0 100%; /* Každý obrázok zaberie 100% šírky okna */
+    width: 100%; height: 100%; 
+    object-fit: cover; 
+    opacity: 0.8; 
+    transition: 0.5s; 
+    scroll-snap-align: center; /* Prichytenie na stred */
+}
+
+.project-window-frame:hover .project-img { opacity: 1; }
+
+.project-plaque { background: #ecf0f1; padding: 10px; text-align: center; border: 2px solid #95a5a6; border-radius: 2px; }
+.project-plaque h3 { margin-bottom: 5px; color: #c0392b; font-size: 1.2rem; }
+.project-plaque p { font-size: 0.85rem; color: #555; margin-bottom: 10px; }
+.small-btn { padding: 6px 15px; background: #333; color: #fff; border: none; cursor: pointer; text-transform: uppercase; font-weight: bold; }
+.small-btn:hover { background: var(--color-rust); }
+
+.carriage-wheels { height: 40px; background: #111; display: flex; justify-content: space-around; padding-top: 5px; margin: 0 50px; }
+.wheel { width: 60px; height: 60px; background: #222; border: 4px solid #555; border-radius: 50%; }
+/* =========================================
+   6. FOOTER & SPRIEVODCA
+========================================= */
+.station-footer {
+    background: #111; 
+    padding: 1rem 1.5rem; /* Trochu menší padding */
+    text-align: center; 
+    /* margin-top: auto; <- Toto už zabezpečí flexbox v #main-container */
+    border-top: 3px solid var(--color-rust); 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    color: #777;
+    width: 100%; /* Aby bola určite cez celú šírku */
+    margin-bottom: 0; /* Žiadna medzera pod ňou */
+}
+.footer-lights { display: flex; gap: 15px; }
+.light { width: 20px; height: 20px; border-radius: 50%; background: #333; border: 3px solid #111; }
+.red-light { background: var(--color-signal-red); box-shadow: 0 0 10px var(--color-signal-red);}
+.blink-slow { animation: blink 2s infinite ease-in-out; }
+@keyframes blink { 50% { opacity: 0.3; } }
+
+#conductor-container { position: fixed; bottom: 0; right: -300px; width: 250px; z-index: 2000; transition: transform 0.8s; display: flex; flex-direction: column; align-items: center; }
+#conductor-container.show-conductor { transform: translateX(-320px); }
+.conductor-img { width: 200px; filter: drop-shadow(5px 5px 15px rgba(0,0,0,0.5)); }
+.speech-bubble { background: #fff; color: #000; padding: 15px; border-radius: 20px; margin-bottom: 10px; font-family: var(--font-mono); font-weight: bold; text-align: center; box-shadow: 5px 5px 0 rgba(0,0,0,0.2); }
+
+@media (max-width: 768px) {
+    .profile-grid { flex-direction: column; align-items: center; }
+    .carriage-body { flex-direction: column; }
+    .project-window-frame { width: 100%; }
+    .carriage-wheels, .ceiling-straps { display: none; }
+    .board-header { display: none; }
+    .board-row { display: block; padding: 10px; text-align: left; }
+    .board-row span { display: block; margin-bottom: 5px; }
+}
+
+/* =========================================
+   7. MODAL (VYSKAKOVACIE OKNO)
+========================================= */
+.modal-hidden { display: none; }
+
+#project-modal {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.85); /* Tmavé pozadie okolo */
+    z-index: 5000;
+    justify-content: center; align-items: center;
+    backdrop-filter: blur(5px);
+    display: none; /* Skryté v CSS, JS to prepne na flex */
+}
+
+/* Dizajn okna */
+.modal-content {
+    background: #e0e0e0;
+    width: 90%; max-width: 800px;
+    border: 4px solid #333;
+    border-top: 10px solid var(--color-rust);
+    border-radius: 5px;
+    position: relative;
+    box-shadow: 0 0 50px rgba(0,0,0,0.8);
+    animation: slideDown 0.4s ease-out;
+    font-family: var(--font-tech);
+    color: #1a1a1a;
+}
+
+@keyframes slideDown {
+    from { transform: translateY(-50px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+/* Hlavička okna */
+.modal-header {
+    background: #333; color: var(--color-signal-yellow);
+    padding: 15px 20px;
+    border-bottom: 2px solid var(--color-rust);
+}
+.modal-header h2 { margin: 0; text-transform: uppercase; letter-spacing: 2px; }
+
+/* Zatváracie tlačidlo (krížik) */
+.close-modal {
+    position: absolute; top: 5px; right: 15px;
+    color: #fff; font-size: 2rem; font-weight: bold; cursor: pointer;
+    transition: color 0.2s;
+}
+.close-modal:hover { color: var(--color-signal-red); }
+
+/* Telo okna */
+.modal-body { padding: 20px; }
+
+/* Galéria */
+.modal-gallery-container {
+    position: relative;
+    width: 100%; height: 350px;
+    background: #000;
+    margin-bottom: 20px;
+    border: 2px solid #555;
+    display: flex; justify-content: center; align-items: center;
+    overflow: hidden;
+}
+
+#modal-img {
+    max-width: 100%; max-height: 100%;
+    object-fit: contain;
+}
+
+/* Šípky galérie */
+.gallery-nav {
+    position: absolute; top: 50%; transform: translateY(-50%);
+    background: rgba(0,0,0,0.6); color: #fff; border: none;
+    font-size: 2rem; padding: 10px 15px; cursor: pointer;
+    transition: 0.3s;
+}
+.gallery-nav:hover { background: var(--color-signal-yellow); color: #000; }
+.prev-btn { left: 0; }
+.next-btn { right: 0; }
+
+/* Popis */
+.modal-description p { font-size: 1.1rem; line-height: 1.6; margin-bottom: 20px; color: #333; }
+
+#modal-link { display: inline-block; width: auto; text-decoration: none; }
+
+/* Responzivita modalu */
+@media (max-width: 768px) {
+    .modal-gallery-container { height: 250px; }
+    .modal-content { width: 95%; }
+}
+
+#main-container {
+    opacity: 1; 
+    transition: opacity 1s ease-in;
+    
+    /* TOTO ZABEZPEČÍ ROZTIAHNUTIE: */
+    flex: 1; /* Zaberie všetok voľný priestor */
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+/* =========================================
+   HUDBA - PLÁVAJÚCE TLAČIDLO (BOTTOM RIGHT)
+========================================= */
+.floating-music-btn {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 60px;
+    height: 60px;
+    background-color: #1a1a1a;
+    color: #555; /* Vypnutý stav - šedá */
+    border: 2px solid #555;
+    border-radius: 50%;
+    font-size: 24px;
+    cursor: pointer;
+    z-index: 10000; /* Musí byť nad všetkým */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.floating-music-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 20px rgba(241, 196, 15, 0.4);
+    border-color: var(--color-signal-yellow);
+}
+
+/* Keď hudba hrá */
+.floating-music-btn.playing {
+    background-color: var(--color-rust);
+    color: #fff;
+    border-color: var(--color-signal-red);
+    animation: pulseMusic 2s infinite;
+}
+
+@keyframes pulseMusic {
+    0% { box-shadow: 0 0 0 0 rgba(192, 57, 43, 0.7); }
+    70% { box-shadow: 0 0 0 15px rgba(192, 57, 43, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(192, 57, 43, 0); }
+}
+
+/* Mobilná úprava (trochu menšie) */
+@media (max-width: 768px) {
+    .floating-music-btn {
+        bottom: 20px;
+        right: 20px;
+        width: 50px;
+        height: 50px;
+        font-size: 20px;
+    }
+}

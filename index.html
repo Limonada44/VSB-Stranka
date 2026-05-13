@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vlakové Portfolio | Hlavní stanice</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div id="cinematic-intro">
+        <div class="intro-door left-door"></div>
+        <div class="intro-door right-door"></div>
+        
+        <div class="arrival-scene">
+            <div class="track-lights"></div>
+            <div class="headlights">
+                <div class="light-beam"></div>
+                <div class="light-beam"></div>
+            </div>
+            <div class="steam-effect"></div>
+            <div class="intro-title">
+                <h1>VITAJTE NA STANICI</h1>
+                <button id="board-train-btn" class="board-btn">NASTÚPIŤ DO VLAKU</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="main-container" class="container-hidden">
+        
+        <header class="station-header">
+            <div class="ceiling-straps">
+                <div class="strap strap-1"></div>
+                <div class="strap strap-2"></div>
+                <div class="strap strap-3"></div>
+            </div>
+            <div class="logo-area" style="width: 100%; text-align: center;"> 
+                <h1><span class="blink-text">SK</span>RAIL EXPRESS</h1>
+            </div>
+        </header>
+
+        <main class="content-wrapper">
+            <section class="departure-board-container realistic-board">
+                <div class="board-main-title">
+                    <h2>ODCHODY / DEPARTURES</h2>
+                    <div id="board-clock" class="led-yellow">--:--</div>
+                </div>
+
+                <div class="board-header">
+                    <span class="col-time">ČAS</span>
+                    <span class="col-category">VLAK</span>
+                    <span class="col-operator">DOPR.</span>
+                    <span class="col-destination">CIEĽOVÁ STANICA</span>
+                    <span class="col-direction">SMER</span>
+                    <span class="col-platform">NÁST.</span>
+                    <span class="col-delay">MEŠK.</span>
+                </div>
+                
+                <a href="index.html" class="board-row">
+                    <span class="col-time led-yellow" id="time-1">--:--</span>
+                    <span class="col-category led-red">Ex</span>
+                    <span class="col-operator led-yellow">WEB</span>
+                    <span class="col-destination led-yellow">HLAVNÍ STANICE</span>
+                    <span class="col-direction led-red">ODRIEKNUTÝ</span>
+
+                </a>
+
+                <a href="omne.html" class="board-row">
+                    <span class="col-time led-yellow" id="time-2">--:--</span>
+                    <span class="col-category led-green">Os</span>
+                    <span class="col-operator led-yellow">DEV</span>
+                    <span class="col-destination led-yellow">PROFIL (O MNĚ)</span>
+                    <span class="col-direction led-yellow">Životopis</span>
+                    <span class="col-platform led-yellow">2</span>
+                    <span class="col-delay led-yellow">5</span>
+                </a>
+
+                <a href="projekty.html" class="board-row">
+                    <span class="col-time led-yellow" id="time-3">--:--</span>
+                    <span class="col-category led-red">R</span>
+                    <span class="col-operator led-yellow">JS</span>
+                    <span class="col-destination led-yellow">NÁKLAD (PROJEKTY)</span>
+                    <span class="col-direction led-yellow">Portfólio</span>
+                    <span class="col-platform led-yellow">3</span>
+                    <span class="col-delay led-yellow">120</span>
+                </a>
+            </section>
+
+            <div style="text-align: center; margin-top: 0.5rem; margin-bottom: 2rem; opacity: 0.8;">
+                <h3 style="font-size: 1.1rem; text-transform: uppercase; letter-spacing: 3px; color: #888; margin-bottom: 5px; font-family: var(--font-mono);">
+                    Pripravený k odchodu
+                </h3>
+                <p style="color: #666; font-size: 0.9rem;">
+                    Vyberte si destináciu z tabule vyššie.
+                </p>
+            </div>
+        </main> 
+
+        <footer class="station-footer">
+            <p>Stanica VŠB-TUO © 2025</p>
+            <div class="footer-lights"><span class="light red-light blink-slow"></span><span class="light red-light blink-slow"></span></div>
+        </footer>
+    </div>
+
+    <div id="conductor-container">
+        <div class="speech-bubble"><p id="conductor-text">Kam to bude, šéfe?</p></div>
+        <img src="https://cdn-icons-png.flaticon.com/512/4661/4661334.png" alt="Průvodčí" class="conductor-img">
+    </div>
+    <button id="music-floating-btn" class="floating-music-btn" title="Zapnúť/Vypnúť hudbu">🔇</button>
+    <script src="script.js"></script>
+</body>
+</html>

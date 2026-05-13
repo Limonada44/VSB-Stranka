@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Náklad | Projekty</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="main-container">
+        <header class="station-header">
+            <div class="ceiling-straps">
+                <div class="strap strap-1"></div><div class="strap strap-2"></div><div class="strap strap-3"></div>
+            </div>
+            <div class="logo-area"><h1><span class="blink-text">SK</span>RAIL EXPRESS</h1></div>
+            <nav class="platform-nav">
+                <ul>
+                    <li><a href="index.html" class="nav-ticket">Hlavní stanice</a></li>
+                    <li><a href="omne.html" class="nav-ticket">Profil (O mně)</a></li>
+                    <li><a href="projekty.html" class="nav-ticket active-page">Náklad (Projekty)</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <main class="content-wrapper">
+            
+            <section class="hero-welcome fade-in-up" style="text-align: center; margin-bottom: 2rem;">
+                <h2>VOZEŇ Č. 3: PREHLIADKA PROJEKTOV</h2>
+                <p style="color: #999;">Kliknite na DETAIL pre viac informácií.</p>
+            </section>
+
+            <div class="project-carriage-outer">
+                <div class="carriage-roof"></div>
+                
+                <div class="carriage-body">
+                    
+                    <div class="project-window-frame">
+                        <div class="window-glass-project gallery-scroll">
+                            <img src="obrazky/prog1.png" alt="C Kód 1" class="project-img">
+                            <img src="obrazky/progr2.png" alt="C Kód 2" class="project-img">
+                            <img src="obrazky/progr3.png" alt="C Kód 3" class="project-img">
+                            <div class="steam-overlay"></div>
+                        </div>
+                        <div class="project-plaque">
+                            <h3>Programovanie v C</h3>
+                            <p>Algoritmy, smerníky a pamäť.</p>
+                            <button class="action-btn small-btn open-modal-btn" data-id="c-prog">Detail</button>
+                        </div>
+                    </div>
+
+                    <div class="project-window-frame">
+                        <div class="window-glass-project gallery-scroll">
+                            <img src="obrazky/2.png" alt="Wifi 1" class="project-img">
+                            <img src="obrazky/4new.png" alt="Wifi 2" class="project-img">
+                            <img src="obrazky/5.png" alt="Wifi 3" class="project-img">
+                            <div class="steam-overlay"></div>
+                        </div>
+                        <div class="project-plaque">
+                            <h3>Prihlásenie na eduroam</h3>
+                            <p>Návod a konfigurácia siete.</p>
+                            <button class="action-btn small-btn open-modal-btn" data-id="eduroam">Detail</button>
+                        </div>
+                    </div>
+
+                    <div class="project-window-frame">
+                        <div class="window-glass-project gallery-scroll">
+                            <img src="obrazky/6.jpg" alt="Coming Soon 1" class="project-img" style="filter: grayscale(100%);">
+                            <div class="steam-overlay"></div>
+                        </div>
+                        <div class="project-plaque">
+                            <h3>- Čoskoro pribudne -</h3>
+                            <p>Miesto pre budúci projekt.</p>
+                            <button class="action-btn small-btn" disabled style="opacity: 0.5; cursor: not-allowed;">Nedostupné</button>
+                        </div>
+                    </div>
+
+                </div>
+                
+                <div class="carriage-wheels">
+                    <div class="wheel"></div>
+                    <div class="wheel"></div>
+                    <div class="wheel"></div>
+                </div>
+            </div>
+
+        </main>
+
+        <footer class="station-footer">
+            <p>Stanice VŠB-TUO © 2025</p>
+            <div class="footer-lights"><span class="light red-light blink-slow"></span><span class="light red-light blink-slow"></span></div>
+        </footer>
+    </div>
+
+    <div id="conductor-container">
+        <div class="speech-bubble"><p id="conductor-text">Dávajte pozor, neopierajte sa o sklo!</p></div>
+        <img src="https://cdn-icons-png.flaticon.com/512/4661/4661334.png" alt="Průvodčí" class="conductor-img">
+    </div>
+
+    <div id="project-modal" class="modal-hidden">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            
+            <div class="modal-header">
+                <h2 id="modal-title">Názov Projektu</h2>
+            </div>
+            
+            <div class="modal-body">
+                <div class="modal-gallery-container">
+                    <button class="gallery-nav prev-btn">&#10094;</button>
+                    <img id="modal-img" src="" alt="Náhľad">
+                    <button class="gallery-nav next-btn">&#10095;</button>
+                </div>
+                
+                <div class="modal-description">
+                    <p id="modal-desc">Popis projektu...</p>
+                    <a href="#" id="modal-link" class="action-btn" target="_blank" style="display: inline-block; width: auto;">Zobraziť kód / Web</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <button id="music-floating-btn" class="floating-music-btn" title="Zapnúť/Vypnúť hudbu">🔇</button>
+    <script src="script.js"></script>
+</body>
+</html>

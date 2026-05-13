@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil | O mne</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;700&family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        .timeline-item {
+            position: relative;
+            padding-left: 20px;
+            margin-bottom: 20px;
+            border-left: 2px solid #ccc;
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute; left: -6px; top: 5px;
+            width: 10px; height: 10px;
+            background: var(--color-rust);
+            border-radius: 50%;
+        }
+        .skill-tag {
+            display: inline-block;
+            background: #ddd;
+            padding: 4px 10px;
+            border-radius: 4px;
+            margin: 0 5px 5px 0;
+            font-size: 0.85rem;
+            color: #333;
+            border: 1px solid #bbb;
+        }
+        .info-label {
+            font-size: 0.75rem;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: block;
+            margin-bottom: 2px;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="main-container">
+        
+        <header class="station-header">
+            <div class="ceiling-straps">
+                <div class="strap strap-1"></div>
+                <div class="strap strap-2"></div>
+                <div class="strap strap-3"></div>
+            </div>
+            <div class="logo-area">
+                <h1><span class="blink-text">SK</span>RAIL EXPRESS</h1>
+            </div>
+            <nav class="platform-nav">
+                <ul>
+                    <li><a href="index.html" class="nav-ticket">Hlavná stanica</a></li>
+                    <li><a href="omne.html" class="nav-ticket active-page">Profil (O mně)</a></li>
+                    <li><a href="projekty.html" class="nav-ticket">Náklad (Projekty)</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <main class="content-wrapper">
+            
+            <div class="static-info-panel slide-in-panel">
+                <div class="panel-header">
+                    <div style="display:flex; align-items:center; gap:10px;">
+                        <span class="led-indicator"></span>
+                        <h3>OSOBNÝ SPIS: RUŠNOVODIČA</h3>
+                    </div>
+                    <div style="font-family: var(--font-mono); font-size: 0.9rem;">
+                        ID: <span style="color: #fff;">ŠTUDENT-2025</span>
+                    </div>
+                </div>
+
+                <div class="panel-body" style="padding: 2rem; color: #1a2631;">
+                    
+                    <div class="profile-grid">
+                        <div class="profile-photo-placeholder">
+                            <img src="mojafotka.png" alt="Foto" style="width:100%; height:100%; object-fit:cover; display: block;">
+                            <div class="scan-line"></div> </div>
+                        
+                        <div style="flex: 1;">
+                            <h1 style="margin-bottom: 5px; text-transform: uppercase; color: #000; border-bottom: 2px solid #ccc; display: inline-block; padding-right: 20px;">
+                                Matúš Tomašov
+                            </h1>
+                            <p style="color: var(--color-rust); font-weight: bold; margin-bottom: 15px; font-family: var(--font-mono);">
+                                POZÍCIA: ŠTUDENT 
+                            </p>
+                            <p style="line-height: 1.6; color: #333; max-width: 600px;">
+                                Študent prvého ročníka na VŠB-TUO s vášňou pre tvorbu moderných webových aplikácií. 
+                                Hľadám príležitosti na získanie praxe v oblasti IT. 
+                                Mojím cieľom je venovať sa tomu, čo ma bude napĺnať.
+                            </p>
+
+                            <div style="margin-top: 20px; display: flex; gap: 20px; flex-wrap: wrap;">
+                                <div>
+                                    <span class="info-label">E-MAIL</span>
+                                    <strong>matus.tomasov.st@vsb.cz</strong>
+                                </div>
+                                <div>
+                                    <span class="info-label">LOKALITA</span>
+                                    <strong>Ostrava (CZ) / Martin (SK)</strong>
+                                </div>
+                                <div>
+                                    <span class="info-label">GITHUB</span>
+                                    <a href="https://github.com/Limonada44" style="color: var(--color-rust); text-decoration: none; font-weight: bold;">@Limonada44</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <hr style="margin: 30px 0; border: 0; border-top: 2px dashed #999;">
+
+                    <div style="display: flex; flex-wrap: wrap; gap: 40px;">
+                        
+                        <div style="flex: 1; min-width: 280px;">
+                            <h4 style="border-bottom: 2px solid var(--color-primary-blue); padding-bottom: 5px; margin-bottom: 20px; color: #1a2631;">
+                                🛤️ TRASA VZDELANIA
+                            </h4>
+                            
+                            <div class="timeline-item">
+                                <span class="info-label">2025 – SÚČASNOSŤ</span>
+                                <strong style="color: #000; display: block;">VŠB – Technická univerzita Ostrava</strong>
+                                <span style="color: #444;">Fakulta elektrotechniky a informatiky</span><br>
+                                <small style="color: #666;">Odbor: Informatika (Bc.)</small>
+                            </div>
+
+                            <div class="timeline-item">
+                                <span class="info-label">2021 – 2025</span>
+                                <strong style="color: #000; display: block;">Stredná priemyselná škola technická Martin</strong>
+                                <span style="color: #444;">Informačné a sieťové technológie</span><br>
+                                <small style="color: #666;">Ukončené maturitnou skúškou</small>
+                            </div>
+
+                            <h4 style="border-bottom: 2px solid var(--color-primary-blue); padding-bottom: 5px; margin: 30px 0 15px; color: #1a2631;">
+                                🗣️ JAZYKOVÁ VÝBAVA
+                            </h4>
+                            <div style="margin-bottom: 10px;">
+                                <div style="display:flex; justify-content:space-between;">
+                                    <strong>Slovenčina</strong> <span>Rodný jazyk</span>
+                                </div>
+                            </div>
+                            <div style="margin-bottom: 10px;">
+                                <div style="display:flex; justify-content:space-between;">
+                                    <strong>Čeština</strong> <span>C2 (Pokročilý)</span>
+                                </div>
+                            </div>
+                            <div style="margin-bottom: 10px;">
+                                <div style="display:flex; justify-content:space-between;">
+                                    <strong>Angličtina</strong> <span>B2 (Stredne pokročilý)</span>
+                                </div>
+                            </div>
+                            <div style="margin-bottom: 10px;">
+                                <div style="display:flex; justify-content:space-between;">
+                                    <strong>Nemčina</strong> <span>A1 (Začiatočník)</span>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div style="flex: 1; min-width: 280px;">
+                            <h4 style="border-bottom: 2px solid var(--color-primary-blue); padding-bottom: 5px; margin-bottom: 20px; color: #1a2631;">
+                                🛠️ TECHNICKÉ VYBAVENIE
+                            </h4>
+                            
+                            <div style="margin-bottom: 15px;">
+                                <div style="display:flex; justify-content:space-between; margin-bottom:5px; font-weight: bold;">
+                                    <span>HTML5 & CSS3</span> <span>90%</span>
+                                </div>
+                                <div class="progress-track"><div class="progress-fill" style="width: 90%;"></div></div>
+                            </div>
+
+                            <div style="margin-bottom: 15px;">
+                                <div style="display:flex; justify-content:space-between; margin-bottom:5px; font-weight: bold;">
+                                    <span>JavaScript (ES6+)</span> <span>75%</span>
+                                </div>
+                                <div class="progress-track"><div class="progress-fill" style="width: 75%; animation-delay: 0.2s;"></div></div>
+                            </div>
+
+                            <div style="margin-bottom: 15px;">
+                                <div style="display:flex; justify-content:space-between; margin-bottom:5px; font-weight: bold;">
+                                    <span>Git & GitHub</span> <span>60%</span>
+                                </div>
+                                <div class="progress-track"><div class="progress-fill" style="width: 60%; animation-delay: 0.4s;"></div></div>
+                            </div>
+
+                             <div style="margin-bottom: 15px;">
+                                <div style="display:flex; justify-content:space-between; margin-bottom:5px; font-weight: bold;">
+                                    <span>Jazyk C</span> <span>50%</span>
+                                </div>
+                                <div class="progress-track"><div class="progress-fill" style="width: 50%; animation-delay: 0.6s;"></div></div>
+                            </div>
+
+                            <h4 style="border-bottom: 2px solid var(--color-primary-blue); padding-bottom: 5px; margin: 30px 0 15px; color: #1a2631;">
+                                🧩 SOFT SKILLS & TOOLS
+                            </h4>
+                            <div>
+                                <span class="skill-tag">VS Code</span>
+                                <span class="skill-tag">Figma</span>
+                                <span class="skill-tag">Tímová práca</span>
+                                <span class="skill-tag">Time Management</span>
+                                <span class="skill-tag">Riešenie problémov</span>
+                                <span class="skill-tag">Vodičský preukaz B</span>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+                <div style="background: #333; color: #fff; padding: 8px 20px; font-size: 0.75rem; display: flex; justify-content: space-between; align-items: center;">
+                    <span>STATUS: AKTÍVNY</span>
+                    <span>POSLEDNÁ AKTUALIZÁCIA: 2025</span>
+                </div>
+            </div>
+        </main>
+
+        <footer class="station-footer">
+            <p>Stanice VŠB-TUO © 2025</p>
+            <div class="footer-lights"><span class="light red-light blink-slow"></span><span class="light red-light blink-slow"></span></div>
+        </footer>
+    </div>
+
+    <div id="conductor-container">
+        <div class="speech-bubble"><p id="conductor-text">Máte platný preukaz?</p></div>
+        <img src="https://cdn-icons-png.flaticon.com/512/4661/4661334.png" alt="Průvodčí" class="conductor-img">
+    </div>
+    <button id="music-floating-btn" class="floating-music-btn" title="Zapnúť/Vypnúť hudbu">🔇</button>
+    <script src="script.js"></script>
+</body>
+</html>
